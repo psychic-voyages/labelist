@@ -8,7 +8,9 @@ export default function AnchorRect({
     anchor,
     setAnchor,
     anchorSel,
-    cScale
+    cScale,
+    imgName,
+    rectBounds
 }) {
     const [hovered, setHovered] = useState(false);
     const rectRef = useRef(null);
@@ -36,6 +38,9 @@ export default function AnchorRect({
                 const nextAnchor = {...anchor};
                 nextAnchor[anchorSel] = { x: x + handleSize/2, y: y + handleSize/2 };
                 setAnchor(nextAnchor);
+            }}
+            onDragEnd={() => {
+                localStorage.setItem(imgName, JSON.stringify(rectBounds));
             }}
         />
     );

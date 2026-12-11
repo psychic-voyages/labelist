@@ -99,6 +99,8 @@ function App() {
         setRectBounds={setRectBounds}
         isDrawing={isDrawing}
         setIsDrawing={setIsDrawing}
+        labelsDone={labelsDone}
+        setLabelsDone={setLabelsDone}
       />
     </div>
     </div>

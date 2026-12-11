@@ -10,7 +10,9 @@ export default function KStage ({
     rectBounds,
     setRectBounds,
     isDrawing,
-    setIsDrawing
+    setIsDrawing,
+    labelsDone,
+    setLabelsDone
 }) {
     const [stageSize, setStageSize] = useState({
         width: 1,
@@ -50,6 +52,8 @@ export default function KStage ({
         } else {
             if (isDrawing) {
                 setIsDrawing(false);
+                localStorage.setItem(currentImg.name, JSON.stringify(rectBounds));
+                setLabelsDone(labelsDone+1);
                 setAnchor({
                     a: {
                         x: rectBounds.x,
@@ -249,7 +253,8 @@ export default function KStage ({
                         anchorSel="a"
                         anchor={anchor}
                         cScale={cScale}
-                        currentImg={currentImg}
+                        rectBounds={rectBounds}
+                        imgName={currentImg.name}
                     />
                     <AnchorRect
                         x={anchor.b.x}
@@ -258,6 +263,8 @@ export default function KStage ({
                         anchorSel="b"
                         anchor={anchor}
                         cScale={cScale}
+                        rectBounds={rectBounds}
+                        imgName={currentImg.name}
                     />
                 </>
             )}

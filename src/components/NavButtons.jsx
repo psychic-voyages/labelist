@@ -42,7 +42,7 @@ export default function NavButtons ({
             setCurrentImgId(currentImgId+1);
         }}><FaArrowRight /></button>
 
-        <button disabled={
+        {/* <button disabled={
             !fLen || !rectBounds || isDrawing
         } onClick={() => {
             if (!rectBounds) {
@@ -56,7 +56,7 @@ export default function NavButtons ({
             localStorage.setItem(currentImg.name, JSON.stringify(rectBounds));
             setLabelsDone(labelsDone+1);
             setRenderFlip(!renderFlip)
-        }}><FaFloppyDisk /></button>
+        }}><FaFloppyDisk /></button> */}
         
         <button disabled={
             !fLen || !rectBounds || isDrawing
